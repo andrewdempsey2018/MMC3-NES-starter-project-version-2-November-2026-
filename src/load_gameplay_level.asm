@@ -1,11 +1,15 @@
 ; --------------------------------------------------
+; load_gameplay_level.asm
 ;
+; Prepares a gameplay level for play
 ;
 ; Inputs:
+; - 'scene_number' this is the scene that will be loaded
 ; 
-; Clobbers: 
+; Clobbers: A,X,Y
 ;
-; Outputs:
+; Outputs: gameplay level data addresses
+; will be loaded into the appropriate pointers
 ;
 ; Notes:
 ;

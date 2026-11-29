@@ -1,10 +1,5 @@
-.segment "RODATA"
-
-
-attribs_address_lo_table:
-  .byte $C0,$FF,$FF,$FF,$C8,$FF,$FF,$FF,$D0,$FF,$FF,$FF,$D8,$FF,$FF,$FF,$E0,$FF,$FF,$FF,$E8,$FF,$FF,$FF,$F0,$FF,$FF,$FF,$F8,$FF
-
 .segment "FIXED_CODE0"
+
 draw_attributes:
   ldx row_number
 

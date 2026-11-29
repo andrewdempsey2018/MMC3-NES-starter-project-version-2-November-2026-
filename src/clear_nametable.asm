@@ -1,13 +1,17 @@
 ; --------------------------------------------------
+; clear_nametable.asm
 ;
+; Sets all 1,024 bytes of nametable 0 ($2000) to $00
 ;
-; Inputs:
+; Inputs: None
 ; 
-; Clobbers: 
+; Clobbers: A,X,Y
 ;
-; Outputs:
+; Outputs: None (writes directly to PPU VRAM)
 ;
 ; Notes:
+; - Be sure rendering is disabled
+; - Assumes PPU increment mode is +1
 ;
 ; --------------------------------------------------
 

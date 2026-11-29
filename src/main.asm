@@ -58,6 +58,7 @@ row_bottom_data: .res 32
 attrib_data: .res 8
 
 .segment "RODATA"
+
 palette_table:
 ; background
   .byte $0F,$00,$10,$30
@@ -69,6 +70,14 @@ palette_table:
   .byte $0F,$01,$21,$31
   .byte $0F,$06,$16,$26
   .byte $0F,$09,$19,$29
+
+; used in scrolling code
+row_address_hi_table:
+  .byte $20,$20,$20,$20,$20,$20,$20,$20,$21,$21,$21,$21,$21,$21,$21,$21,$22,$22,$22,$22,$22,$22,$22,$22,$23,$23,$23,$23,$23,$23
+row_address_lo_table:
+  .byte $00,$20,$40,$60,$80,$A0,$C0,$E0,$00,$20,$40,$60,$80,$A0,$C0,$E0,$00,$20,$40,$60,$80,$A0,$C0,$E0,$00,$20,$40,$60,$80,$A0
+attribs_address_lo_table:
+  .byte $C0,$FF,$FF,$FF,$C8,$FF,$FF,$FF,$D0,$FF,$FF,$FF,$D8,$FF,$FF,$FF,$E0,$FF,$FF,$FF,$E8,$FF,$FF,$FF,$F0,$FF,$FF,$FF,$F8,$FF
 
 .include "../data/statusbar_data.asm"
 

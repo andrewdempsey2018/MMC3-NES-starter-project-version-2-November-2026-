@@ -35,10 +35,7 @@ do_prep_top_row: .res 1
 do_prep_attrib: .res 1
 do_inc_sequence: .res 1
 
-temp: .res 1
-ptr: .res 2
-ptr_lo = ptr
-ptr_hi = ptr + 1
+metatile_counter: .res 1
 
 ;;;
 metatile_top_ptr: .res 2
@@ -49,8 +46,17 @@ metatile_bottom_ptr: .res 2
 metatile_bottom_ptr_lo = metatile_bottom_ptr
 metatile_bottom_ptr_hi = metatile_bottom_ptr + 1
 
-; scratch
+; --------------------------------------------------
+; Scratch area
+; ensure there are no conflicts when using these
+; --------------------------------------------------
 zp_scratch_01: .res 1
+zp_scratch_02: .res 2
+
+; scratch pointer aliases
+statusbar_ptr = zp_scratch_02
+statusbar_ptr_lo = zp_scratch_02
+statusbar_ptr_hi = zp_scratch_02 + 1
 
 .segment "BSS"
 row_top_data: .res 32
@@ -131,6 +137,7 @@ main:
 ; --------------------------------------------------
 
   lda #$00
+  
   sta sleeping
   sta buttons_held
   sta buttons_pressed
@@ -148,9 +155,7 @@ main:
   sta do_prep_attrib
   sta do_inc_sequence
 
-  sta temp
-  sta ptr_lo
-  sta ptr_hi
+  sta metatile_counter
 
   sta metatile_top_ptr_lo
   sta metatile_top_ptr_hi
@@ -170,14 +175,16 @@ main:
   sta sequence_index
 
   sta zp_scratch_01
+  sta zp_scratch_02
+  sta zp_scratch_02 + 1
 
 ; --------------------------------------------------
 ; Load status bar into nametable 01 ($2400)
 ; --------------------------------------------------
   lda #<statusbar_table
-  sta ptr_lo
+  sta statusbar_ptr_lo
   lda #>statusbar_table
-  sta ptr_hi
+  sta statusbar_ptr_hi
 
   lda PPUSTATUS
   lda #$24
@@ -188,17 +195,17 @@ main:
   ldx #$00
   ldy #$00
 
-:
-  lda (ptr),y
+load_statusbar:
+  lda (statusbar_ptr),y
   sta PPUDATA
   iny
   cpy #0
-  bne :-
+  bne load_statusbar
 
-  inc ptr_hi
+  inc statusbar_ptr_hi
   inx
   cpx #4
-  bne :-
+  bne load_statusbar
 
 ; --------------------------------------------------
 ; start first level

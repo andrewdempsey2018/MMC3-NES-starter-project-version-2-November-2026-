@@ -2,10 +2,10 @@
 prepare_top_row:
 
   lda #0
-  sta temp
+  sta metatile_counter
   ldx #0
 @loop:
-  ldy temp
+  ldy metatile_counter
   lda (tile_ptr),y
   asl a
   tay
@@ -15,7 +15,7 @@ prepare_top_row:
   inx
   lda (metatile_top_ptr),y
   sta row_top_data,x
-  inc temp
+  inc metatile_counter
   inx
   cpx #32
   bne @loop
